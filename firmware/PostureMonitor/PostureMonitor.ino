@@ -72,7 +72,7 @@ void setup() {
     M5.begin(cfg);
     M5.Display.setRotation(1);
     M5.Display.setTextSize(2);
-    if (!M5.Imu.init()) {
+    if (!M5.Imu.isEnabled()) {
         M5.Display.println("IMU failed");
         while (true) delay(1000);
     }
@@ -89,13 +89,26 @@ void loop() {
     if (M5.BtnA.wasPressed()) beginCalibration();
     uint32_t now = millis();
     if (now-lastSample < SAMPLE_MS) { delay(1); return; }
+    // A long or failed sample gap cannot count toward sustained slouch.
+    if (now-lastSample > 5*SAMPLE_MS) {
+        detector.reset(); motion.reset();
+        if (!calibrated) { samples = 0; gravitySum = {0,0,0}; }
+    }
     lastSample = now;
-    float ax, ay, az, gx, gy, gz;
-    M5.Imu.getAccelData(&ax, &ay, &az);
-    M5.Imu.getGyroData(&gx, &gy, &gz);
+    float ax = 0, ay = 0, az = 0, gx = 0, gy = 0, gz = 0;
+    if (!M5.Imu.getAccelData(&ax, &ay, &az) ||
+        !M5.Imu.getGyroData(&gx, &gy, &gz)) {
+        detector.reset(); motion.reset();
+        if (!calibrated) { samples = 0; gravitySum = {0,0,0}; }
+        return;
+    }
     posture::Vec3 accel{ax,ay,az};
     const float accNorm = posture::norm(accel), gyroNorm = posture::norm({gx,gy,gz});
-    if (!std::isfinite(accNorm) || !std::isfinite(gyroNorm) || accNorm < 0.01f) return;
+    if (!std::isfinite(accNorm) || !std::isfinite(gyroNorm) || accNorm < 0.01f) {
+        detector.reset(); motion.reset();
+        if (!calibrated) { samples = 0; gravitySum = {0,0,0}; }
+        return;
+    }
     if (!calibrated) {
         // Require consecutive stationary samples for the neutral reference.
         if (std::fabs(accNorm-1.0f) > 0.15f || gyroNorm > 5.0f) {
