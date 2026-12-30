@@ -2,7 +2,7 @@
 
 An ESP32-based wearable prototype for posture monitoring, developed during Koray Alici's Summer 2025 research internship at Aoyama Gakuin University (Wearable Intelligence Lab, supervised by Prof. Guillaume F. Lopez), Japan.
 
-This repository preserves the recovered internship code and contains a **separately identified restoration** of the firmware and local dashboard. It does not represent a verbatim recovery of the missing 2025 source. The restored firmware has not yet been compiled against the device SDK or validated on physical hardware.
+This repository preserves the recovered internship code and contains a **separately identified restoration** of the firmware and local dashboard. It does not represent a verbatim recovery of the missing 2025 source. The restored firmware compiles successfully in GitHub Actions; physical hardware validation remains pending.
 
 ## System architecture
 
@@ -76,7 +76,7 @@ pio run --target upload
 pio device monitor
 ```
 
-The exact pinned library combination still needs a successful build and device test; CI attempts the firmware build independently of host tests.
+The pinned library combination compiled successfully with ESP32 Arduino core 2.0.16, M5Unified 0.2.20 and M5GFX 0.2.27. See [the verified CI run](https://github.com/korayalici/agu-wearable-posture-monitor/actions/runs/52777973682). Hardware upload and behavior remain unverified.
 
 ## Tests
 
@@ -89,6 +89,17 @@ c++ -std=c++11 -Wall -Wextra -Werror tests/posture_test.cpp -o /tmp/posture_test
 The C++ tests run the hardware-independent tilt, motion and timer logic. Python tests exercise the actual HTTP request handler in memory and SQLite persistence/history. These do not verify a physical ESP32, Wi-Fi, buzzer, sensor timestamps, board-specific SDK compatibility or accuracy. See [validation plan](docs/validation.md).
 
 ## Results
+
+| Build verification | Result |
+| --- | --- |
+| Python HTTP handler and persistence | 7 tests passed |
+| C++ posture logic | Passed |
+| PlatformIO ESP32 release build | Passed |
+| Static RAM (build report) | 50,920 / 327,680 bytes (15.5%) |
+| Application flash (build report) | 1,116,817 / 3,145,728 bytes (35.5%) |
+| Physical device validation | Pending |
+
+The build sizes are compiler reports for the restored sketch with placeholder configuration, not measurements of runtime memory or battery life.
 
 No original raw datasets were recovered. No accuracy, latency, sampling performance, or battery-life benchmark is asserted for the restoration. The prototype is not a medical device.
 
