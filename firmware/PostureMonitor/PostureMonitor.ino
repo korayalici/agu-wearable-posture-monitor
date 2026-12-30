@@ -5,8 +5,8 @@
 #include <freertos/queue.h>
 #include <freertos/task.h>
 #include "posture.h"
-#if __has_include("config.h")
-#include "config.h"
+#if __has_include("posture_device_config.h")
+#include "posture_device_config.h"
 #else
 #include "config.example.h"
 #endif

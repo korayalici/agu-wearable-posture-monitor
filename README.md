@@ -60,7 +60,7 @@ Open http://127.0.0.1:5000. The dashboard marks generated telemetry as **synthet
    python3 -m server.app --host 0.0.0.0
    ```
 
-3. Copy `firmware/PostureMonitor/config.example.h` to `firmware/PostureMonitor/config.h`. Enter your Wi-Fi network, password, the computer's LAN IP in `SERVER_URL`, and the same `DEVICE_TOKEN` (retrieve it in your terminal with `printf '%s\n' "$DEVICE_TOKEN"`).
+3. Copy `firmware/PostureMonitor/config.example.h` to `firmware/PostureMonitor/posture_device_config.h`. Enter your Wi-Fi network, password, the computer's LAN IP in `SERVER_URL`, and the same `DEVICE_TOKEN` (retrieve it in your terminal with `printf '%s\n' "$DEVICE_TOKEN"`).
 4. Open `firmware/PostureMonitor/PostureMonitor.ino`, compile and upload. The device calibrates on startup; hold it still in a neutral position. Press button A to recalibrate.
 5. Open the browser dashboard on the receiver computer. Use the same trusted LAN for ESP32 and server. Readings are stored locally in `readings.sqlite3` (ignored by Git).
 

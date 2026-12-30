@@ -18,3 +18,4 @@ build/
 *.sqlite*
 *.db
 *.csv
+**/posture_device_config.h
