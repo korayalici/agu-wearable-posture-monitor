@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Posture monitor</title><link rel="stylesheet" href="/style.css">
+<script defer src="/dashboard.js"></script>
+</head>
+<body>
+<main>
+<header><div><p class="eyebrow">Wearable research · AGU 2025</p><h1>Posture monitor</h1><p class="sub">Live IMU telemetry</p></div><span class="connection" id="connection">Waiting for device</span></header>
+<p id="demo" class="notice" hidden>Synthetic demo — not measured hardware data.</p>
+<section class="overview" aria-label="Current measurements">
+<article class="status"><p class="label">Posture state</p><h2 id="state">No readings</h2><p id="stateHelp">Calibrate your wearable in a neutral position.</p></article>
+<article><p class="label">Pitch</p><h2 id="pitch">—</h2><p>Forward / backward tilt</p></article>
+<article><p class="label">Roll</p><h2 id="roll">—</h2><p>Side tilt</p></article>
+</section>
+<section class="chart"><div class="charthead"><div><h2>Orientation history</h2><p>Last 60 seconds · degrees relative to calibration</p></div><div class="legend"><span class="pitch">Pitch</span><span class="roll">Roll</span></div></div><canvas id="plot" aria-label="Pitch and roll over time"></canvas><p class="foot">Dashed lines show the ±10° detection boundary.</p></section>
+<section class="details"><article><p class="label">Acceleration magnitude</p><h3 id="acc">—</h3></article><article><p class="label">Gyroscope magnitude</p><h3 id="gyro">—</h3></article><article><p class="label">Last reading</p><h3 id="last">—</h3></article></section>
+<footer>Research prototype · Local dashboard · Not a medical device</footer>
+</main>
+</body>
+</html>
