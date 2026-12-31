@@ -4,7 +4,11 @@ An ESP32-based wearable prototype for posture monitoring, developed during Koray
 
 This repository preserves the recovered internship code and contains a **separately identified restoration** of the firmware and local dashboard. It does not represent a verbatim recovery of the missing 2025 source. The restored firmware compiles successfully in GitHub Actions; physical hardware validation remains pending.
 
-## System architecture
+> **Archive versus restoration:** Koray wrote the original 2025 ESP32 Arduino sketch and Python/Flask server during his AGU research internship. The development work recovered under `archive/2025/` includes threshold-based IMU tilt, neutral calibration, Wi-Fi/HTTP transmission, and Flask/Firebase server variants. The separate December 2026 restoration was developed with AI assistance and reviewed by Koray; it is not 2025 internship work. Its timing targets, FreeRTOS architecture, buzzer/timer logic, local database/dashboard and host tests describe the restored implementation, not measured 2025 hardware performance. Hardware operation and sampling targets of the restoration are not independently verified.
+>
+> The recovered 2025 sketch declares a 50 Hz target but waits 2000 ms per loop plus HTTP overhead; it does not demonstrate 50 Hz sampling or a five-second alert.
+
+## System architecture — December 2026 restoration
 
 ```mermaid
 flowchart LR
@@ -17,7 +21,7 @@ flowchart LR
     G --> H[Local browser dashboard]
 ```
 
-### Design targets
+### Design targets — December 2026 restoration
 
 - M5StickC Plus 2 with integrated six-axis IMU, LCD, buzzer and Wi-Fi.
 - 50 Hz nominal sensor updates; 5 Hz nominal telemetry independently scheduled.
@@ -40,7 +44,7 @@ flowchart LR
 
 The historical Firebase server remains archived for reference. The restored version deliberately works locally without Firebase; it does not implement cloud pairing, Firebase login or multi-user accounts. See [recovery notes](docs/recovery.md).
 
-## Quick start: dashboard demo (no hardware)
+## December 2026 restoration — quick start: dashboard demo (no hardware)
 
 Requires Python 3.9+; no packages to install.
 
@@ -50,7 +54,7 @@ python3 -m server.app --demo
 
 Open http://127.0.0.1:5000. The dashboard marks generated telemetry as **synthetic demo data**. It is not saved to disk and is not experimental evidence.
 
-## Hardware setup
+## December 2026 restoration — hardware setup
 
 1. Install the Arduino IDE, ESP32 board support and the M5Unified library (including its M5GFX dependency). Select the M5StickC Plus 2-compatible ESP32 board from your installed board package.
 2. Generate a random device token, and start the receiver on a trusted network:
@@ -78,7 +82,7 @@ pio device monitor
 
 The pinned library combination compiled successfully with ESP32 Arduino core 2.0.16, M5Unified 0.2.20 and M5GFX 0.2.27. See [the verified CI run](https://github.com/korayalici/agu-wearable-posture-monitor/actions/runs/52777973682). Hardware upload and behavior remain unverified.
 
-## Tests
+## December 2026 restoration — tests
 
 ```sh
 python3 -m unittest discover -s tests -v
@@ -88,7 +92,7 @@ c++ -std=c++11 -Wall -Wextra -Werror tests/posture_test.cpp -o /tmp/posture_test
 
 The C++ tests run the hardware-independent tilt, motion and timer logic. Python tests exercise the actual HTTP request handler in memory and SQLite persistence/history. These do not verify a physical ESP32, Wi-Fi, buzzer, sensor timestamps, board-specific SDK compatibility or accuracy. See [validation plan](docs/validation.md).
 
-## Results
+## December 2026 restoration — results
 
 | Build verification | Result |
 | --- | --- |
@@ -108,4 +112,3 @@ No original raw datasets were recovered. No accuracy, latency, sampling performa
 Koray Alici — Computer Engineering, Texas Tech University  
 Research internship, Aoyama Gakuin University, Japan · Summer 2025
 
-Related continuation: [PostureGuard ESP32-S3](https://github.com/korayalici/postureguard-esp32s3) (separate project, may require access).
